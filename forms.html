@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velmurugan Bakery Billing</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #e6f2e6;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 1000px;
+    margin: auto;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+h2 {
+    text-align: center;
+    color: #2f5d34;
+}
+
+h3 {
+    color: #4b7f52;
+}
+
+label {
+    font-weight: 600;
+    margin-top: 10px;
+    display: block;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #cde0cd;
+}
+
+.item-row {
+    display: grid;
+    grid-template-columns: auto 2fr 1fr 1fr auto;
+    gap: 10px;
+    margin-top: 12px;
+    align-items: center;
+    background: #f8fff8;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+button {
+    background: #7fbf7f;
+    border: none;
+    padding: 7px 12px;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5fa65f;
+}
+
+.total-box {
+    text-align: right;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+#bill {
+    margin-top: 30px;
+    padding: 20px;
+    border: 2px dashed #4b7f52;
+    background: #f9fff9;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #7fbf7f;
+    color: white;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+img {
+    width: 50px;
+    border-radius: 8px;
+}
+
+/* BACK BUTTON */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background: #95d5b2;
+    color: #1b4332;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #74c69d;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="index.html" class="back-btn">← Back</a>
+
+<h2>Velmurugan Bakery</h2>
+
+<label>Shop Name</label>
+<input type="text" id="shop">
+
+<label>Customer Name</label>
+<input type="text" id="customer">
+
+<label>Address</label>
+<input type="text" id="address">
+
+<h3>Select Items</h3>
+
+<div class="item-row">
+<img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec">
+<span>Cream Bun</span><span>₹20</span>
+<input type="number" id="q1" value="0" min="0">
+<button onclick="add('Cream Bun',20,'q1','https://images.unsplash.com/photo-1608198093002-ad4e005484ec')">Add</button>
+</div>
+
+<div class="item-row">
+<img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b">
+<span>Jam Bun</span><span>₹15</span>
+<input type="number" id="q2" value="0" min="0">
+<button onclick="add('Jam Bun',15,'q2','https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b')">Add</button>
+</div>
+
+<div class="item-row">
+<img src="https://images.unsplash.com/photo-1590080874088-eec64895b423">
+<span>Mixture</span><span>₹50</span>
+<input type="number" id="q3" value="0" min="0">
+<button onclick="add('Mixture',50,'q3','https://images.unsplash.com/photo-1590080874088-eec64895b423')">Add</button>
+</div>
+
+<div class="item-row">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587">
+<span>Cream Cake</span><span>₹200</span>
+<input type="number" id="q4" value="0" min="0">
+<button onclick="add('Cream Cake',200,'q4','https://images.unsplash.com/photo-1578985545062-69928b1d9587')">Add</button>
+</div>
+
+<div class="item-row">
+<img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec">
+<span>Bread</span><span>₹40</span>
+<input type="number" id="q5" value="0" min="0">
+<button onclick="add('Bread',40,'q5','https://images.unsplash.com/photo-1608198093002-ad4e005484ec')">Add</button>
+</div>
+
+<div class="item-row">
+<img src="https://images.unsplash.com/photo-1551024506-0bccd828d307">
+<span>Mini Bun</span><span>₹8</span>
+<input type="number" id="q6" value="0" min="0">
+<button onclick="add('Mini Bun',8,'q6','https://images.unsplash.com/photo-1551024506-0bccd828d307')">Add</button>
+</div>
+
+<div class="item-row">
+<img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3">
+<span>Biscuit</span><span>₹30</span>
+<input type="number" id="q7" value="0" min="0">
+<button onclick="add('Biscuit',30,'q7','https://images.unsplash.com/photo-1589308078059-be1415eab4c3')">Add</button>
+</div>
+
+<div class="item-row">
+<img src="https://images.unsplash.com/photo-1603532648955-039310d9ed75">
+<span>Pudding Cake</span><span>₹150</span>
+<input type="number" id="q8" value="0" min="0">
+<button onclick="add('Pudding Cake',150,'q8','https://images.unsplash.com/photo-1603532648955-039310d9ed75')">Add</button>
+</div>
+
+<div class="item-row">
+<img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec">
+<span>Plum Cake</span><span>₹120</span>
+<input type="number" id="q9" value="0" min="0">
+<button onclick="add('Plum Cake',120,'q9','https://images.unsplash.com/photo-1608198093002-ad4e005484ec')">Add</button>
+</div>
+
+<h3>🛒 Cart</h3>
+<div id="cart"></div>
+
+<div class="total-box">
+Grand Total: ₹ <span id="total">0</span>
+</div>
+
+<button onclick="generateBill()">Generate Bill</button>
+<button onclick="printBill()">Print Bill</button>
+
+<div id="bill"></div>
+
+</div>
+
+<script>
+let cart=[];
+
+function add(name,price,qid,img){
+let qty=document.getElementById(qid).value;
+if(qty<=0){alert("Enter quantity");return;}
+
+cart.push({name,price,qty,total:price*qty,img});
+display();
+}
+
+function display(){
+let c=document.getElementById("cart");
+c.innerHTML="";
+let total=0;
+
+cart.forEach((i,index)=>{
+total+=i.total;
+
+c.innerHTML+=`
+<div class="item-row">
+<img src="${i.img}">
+<span>${i.name}</span>
+<span>₹${i.price}</span>
+<span>${i.qty}</span>
+<span>₹${i.total}</span>
+<button onclick="removeItem(${index})">X</button>
+</div>`;
+});
+
+document.getElementById("total").innerText=total;
+}
+
+function removeItem(i){
+cart.splice(i,1);
+display();
+}
+
+function generateBill(){
+let bill=document.getElementById("bill");
+
+let shop=document.getElementById("shop").value;
+let customer=document.getElementById("customer").value;
+let address=document.getElementById("address").value;
+
+let total=0, rows="";
+
+cart.forEach(i=>{
+total+=i.total;
+rows+=`<tr>
+<td>${i.name}</td>
+<td>${i.price}</td>
+<td>${i.qty}</td>
+<td>${i.total}</td>
+</tr>`;
+});
+
+bill.innerHTML=`
+<h3>Invoice 🧾</h3>
+<p><b>Shop:</b> ${shop}</p>
+<p><b>Customer:</b> ${customer}</p>
+<p><b>Address:</b> ${address}</p>
+
+<table>
+<tr><th>Item</th><th>Price</th><th>Qty</th><th>Total</th></tr>
+${rows}
+</table>
+
+<h3>Total: ₹${total}</h3>
+`;
+}
+
+function printBill(){
+window.print();
+}
+</script>
+
+</body>
+</html>
